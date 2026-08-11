@@ -25,7 +25,7 @@ ChatWord: Word document workflows for ChatArch.
 
 ```bash
 pip install -e ".[dev,word,pdf]"
-chatword hello ChatArch
+chatword --tree
 chatword inspect ./example.docx
 chatword extract ./example.pdf -o ./example.txt
 python -m pytest -q
@@ -51,7 +51,7 @@ pip install "ChatWord[all]"    # common Word/PDF/OCR stack
 
 ## CLI Contract
 
-This template depends on `chatstyle>=0.1.0` and `chatenv>=0.1.1`. New commands should prefer:
+This package depends on `chatstyle>=0.1.1,<0.2.0` and `chatenv>=0.2.3,<0.3.0`. New commands should prefer:
 
 - `CommandSchema` / `CommandField` for inputs.
 - `add_interactive_option()` for the shared `-i/-I` switch.

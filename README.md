@@ -25,7 +25,7 @@ ChatWord 为 ChatArch 提供 Word/PDF 文档检查、纯文本抽取与自动化
 
 ```bash
 pip install -e ".[dev,word,pdf]"
-chatword hello ChatArch
+chatword --tree
 chatword inspect ./example.docx
 chatword extract ./example.pdf -o ./example.txt
 python -m pytest -q
@@ -51,7 +51,7 @@ pip install "ChatWord[all]"    # 常见 Word/PDF/OCR 栈
 
 ## CLI 规范
 
-这个模板默认依赖 `chatstyle>=0.1.0` 和 `chatenv>=0.1.1`，新的命令应优先使用：
+这个包依赖 `chatstyle>=0.1.1,<0.2.0` 和 `chatenv>=0.2.3,<0.3.0`，新的命令应优先使用：
 
 - `CommandSchema` / `CommandField` 描述输入。
 - `add_interactive_option()` 提供统一 `-i/-I`。

@@ -26,11 +26,27 @@ def _write_pdf(path, encrypted=False):
         writer.write(file)
 
 
-def test_hello_command_accepts_explicit_name():
-    result = CliRunner().invoke(main, ["hello", "ChatArch"])
+def test_help_exposes_tree_and_no_template_hello():
+    result = CliRunner().invoke(main, ["--help"])
 
-    assert result.exit_code == 0
-    assert "Hello, ChatArch!" in result.output
+    assert result.exit_code == 0, result.output
+    assert "--tree" in result.output
+    assert "inspect" in result.output
+    assert "extract" in result.output
+    assert "hello" not in result.output
+
+
+def test_tree_option_renders_registered_product_tree_and_no_template_hello():
+    result = CliRunner().invoke(main, ["--tree"])
+
+    assert result.exit_code == 0, result.output
+    assert "chatword # Task-oriented Word and PDF workflows for ChatArch" in result.output
+    assert "--help" in result.output
+    assert "--version" in result.output
+    assert "--tree" in result.output
+    assert "inspect [PATH] [--json]" in result.output
+    assert "extract [PATH] [--output OUTPUT] [--force]" in result.output
+    assert "hello" not in result.output
 
 
 def test_detect_document_kind_from_suffix():
