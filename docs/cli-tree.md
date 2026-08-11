@@ -1,14 +1,14 @@
 # CLI 树
 
-下面只列出当前真实实现的命令，不把规划能力写成可调用接口。
+下面只列出当前真实实现的命令，不把规划能力写成可调用接口。以下内容来自 `chatword --tree` 当前输出。
 
 ```text
-chatword
-|-- --help
-|-- --version
-|-- hello [NAME] [-i | -I]
-|-- inspect [PATH] [--json] [-i | -I]
-`-- extract [PATH] [-o OUTPUT] [--force] [-i | -I]
+chatword # Task-oriented Word and PDF workflows for ChatArch
+├── --help # Show this message and exit
+├── --version # Show the version and exit
+├── --tree # Print the registered command tree
+├── inspect [PATH] [--json] [-i] [-I] # Inspect a Word or PDF file before deeper processing
+└── extract [PATH] [--output OUTPUT] [--force] [-i] [-I] # Extract plain text from a supported document
 ```
 
 ## 顶层入口
@@ -17,7 +17,7 @@ chatword
 | --- | --- | --- |
 | `--help` | 已实现 | 查看命令和参数 |
 | `--version` | 已实现 | 查看当前包版本 |
-| `hello` | 已实现 | 保留的最小 ChatStyle 输入示例 |
+| `--tree` | 已实现 | 从当前 Click 注册表输出真实命令树 |
 
 ## 文档命令
 
@@ -45,4 +45,4 @@ chatword
 
 ## 更新规则
 
-新增或删除命令时，同时更新 CLI help 测试、本页命令树、能力地图和 README 命令摘要。
+新增或删除命令时，同时更新 CLI help/tree 测试、本页 runtime readback、能力地图和 README 命令摘要。
