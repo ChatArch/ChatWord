@@ -36,6 +36,16 @@
 
 </div>
 
+## Inspect the command surface
+
+```bash
+chatword --version
+chatword --tree
+chatword --tree-brief
+```
+
+The full tree includes parameter signatures. The brief tree keeps the same commands and descriptions without signatures.
+
 ## Inspect a document
 
 ```bash

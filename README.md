@@ -26,6 +26,7 @@ ChatWord 为 ChatArch 提供 Word/PDF 文档检查、纯文本抽取与自动化
 ```bash
 pip install -e ".[dev,word,pdf]"
 chatword --tree
+chatword --tree-brief
 chatword inspect ./example.docx
 chatword extract ./example.pdf -o ./example.txt
 python -m pytest -q
@@ -51,11 +52,12 @@ pip install "ChatWord[all]"    # 常见 Word/PDF/OCR 栈
 
 ## CLI 规范
 
-这个包依赖 `chatstyle>=0.1.1,<0.2.0` 和 `chatenv>=0.2.3,<0.3.0`，新的命令应优先使用：
+这个包依赖 `chatstyle>=0.2.0,<0.3.0`。当前没有 env/profile/config 行为，因此不声明 ChatEnv provider 或运行时依赖。CLI 使用：
 
 - `CommandSchema` / `CommandField` 描述输入。
 - `add_interactive_option()` 提供统一 `-i/-I`。
 - `resolve_command_inputs()` 统一缺参补问、默认值、TTY 与校验。
+- `add_tree_option()` 从真实 Click 注册表提供 `--tree` 与 `--tree-brief`。
 
 ## 目录结构
 

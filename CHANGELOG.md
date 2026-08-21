@@ -2,6 +2,21 @@
 
 ## Unreleased
 
+## 0.1.2 - 2026-08-22
+
+### Added
+
+- Added `chatword --tree-brief` for the signature-free registered command surface.
+
+### Changed
+
+- Replaced the package-local tree renderer with ChatStyle `add_tree_option()`.
+- Updated the ChatStyle runtime bound to `chatstyle>=0.2.0,<0.3.0` and removed unused ChatEnv.
+- Expanded CI to test Python 3.10-3.12, installed and wheel CLI readbacks, package build, Twine checks, and strict docs.
+- Guarded tag publishing so release commits must already be contained in the default branch.
+
+## 0.1.1 - 2026-08-11
+
 ### Added
 
 - Added runtime `chatword --tree` generated from the registered Click command tree.

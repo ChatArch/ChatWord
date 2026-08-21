@@ -2,8 +2,10 @@
 
 ## CLI Rules
 
-- Use `chatstyle>=0.1.1,<0.2.0` and `chatenv>=0.2.3,<0.3.0` as the canonical CLI interaction runtime.
+- Use `chatstyle>=0.2.0,<0.3.0` as the canonical CLI interaction and tree runtime.
+- Use `add_tree_option()` for registry-backed `--tree` and `--tree-brief`; do not add a package-local renderer.
 - Prefer `CommandSchema`, `CommandField`, `add_interactive_option()`, and `resolve_command_inputs()` for new commands.
+- Add bounded ChatEnv plus a typed provider only if the package gains real env/profile/config behavior.
 - Missing required args should auto-enter interactive mode when recoverable.
 - `-i` forces interactive mode; `-I` disables prompting and must fail fast.
 - Prompt defaults must match actual execution defaults.

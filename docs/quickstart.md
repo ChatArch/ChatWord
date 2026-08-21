@@ -36,6 +36,16 @@
 
 </div>
 
+## 查看命令面
+
+```bash
+chatword --version
+chatword --tree
+chatword --tree-brief
+```
+
+完整树包含参数签名，简洁树保留相同命令和说明但省略签名。
+
 ## 检查文档
 
 ```bash
