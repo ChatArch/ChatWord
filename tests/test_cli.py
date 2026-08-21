@@ -26,27 +26,57 @@ def _write_pdf(path, encrypted=False):
         writer.write(file)
 
 
-def test_help_exposes_tree_and_no_template_hello():
+def test_help_exposes_full_and_brief_trees_and_no_template_hello():
     result = CliRunner().invoke(main, ["--help"])
 
     assert result.exit_code == 0, result.output
     assert "--tree" in result.output
+    assert "--tree-brief" in result.output
     assert "inspect" in result.output
     assert "extract" in result.output
     assert "hello" not in result.output
+
+
+def test_version_option_reports_package_version():
+    result = CliRunner().invoke(main, ["--version"])
+
+    assert result.exit_code == 0, result.output
+    assert "chatword, version 0.1.2" in result.output
 
 
 def test_tree_option_renders_registered_product_tree_and_no_template_hello():
     result = CliRunner().invoke(main, ["--tree"])
 
     assert result.exit_code == 0, result.output
-    assert "chatword # Task-oriented Word and PDF workflows for ChatArch" in result.output
-    assert "--help" in result.output
-    assert "--version" in result.output
-    assert "--tree" in result.output
-    assert "inspect [PATH] [--json]" in result.output
-    assert "extract [PATH] [--output OUTPUT] [--force]" in result.output
+    assert result.output == (
+        "chatword\n"
+        "├── --help  # Show this message and exit.\n"
+        "├── --version  # Show the version and exit.\n"
+        "├── --tree  # Print the registered CLI tree and exit.\n"
+        "├── --tree-brief  # Print the registered CLI tree without parameter signatures and exit.\n"
+        "├── extract [PATH] [--output OUTPUT] [--force] [--interactive]  # Extract plain text from a supported document.\n"
+        "└── inspect [PATH] [--json] [--interactive]  # Inspect a Word or PDF file before deeper processing.\n"
+    )
+    assert result.output.splitlines().count("chatword") == 1
     assert "hello" not in result.output
+
+
+def test_tree_brief_uses_same_nodes_without_parameter_signatures():
+    result = CliRunner().invoke(main, ["--tree-brief"])
+
+    assert result.exit_code == 0, result.output
+    assert result.output == (
+        "chatword\n"
+        "├── --help  # Show this message and exit.\n"
+        "├── --version  # Show the version and exit.\n"
+        "├── --tree  # Print the registered CLI tree and exit.\n"
+        "├── --tree-brief  # Print the registered CLI tree without parameter signatures and exit.\n"
+        "├── extract  # Extract plain text from a supported document.\n"
+        "└── inspect  # Inspect a Word or PDF file before deeper processing.\n"
+    )
+    assert result.output.splitlines().count("chatword") == 1
+    assert "[PATH]" not in result.output
+    assert "[--json]" not in result.output
 
 
 def test_detect_document_kind_from_suffix():

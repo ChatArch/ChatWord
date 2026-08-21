@@ -42,6 +42,7 @@ ChatWord provides composable Word/PDF inspection and plain-text extraction for C
 
 | Goal | Entry point | Key behavior |
 | --- | --- | --- |
+| Review the full or brief command surface | `chatword --tree` / `chatword --tree-brief` | Shows the same nodes from the real Click registry; the brief view omits parameter signatures |
 | Check whether a file is processable | `chatword inspect FILE` | Reports type, size, parser, and lightweight metadata |
 | Feed text to an agent or indexer | `chatword extract FILE` | Emits UTF-8 plain text to stdout |
 | Write extracted text to a file | `chatword extract FILE -o OUTPUT` | Refuses to overwrite by default |

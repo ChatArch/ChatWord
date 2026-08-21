@@ -42,6 +42,7 @@ ChatWord 为 ChatArch 提供可组合的 Word/PDF 文档检查与纯文本抽取
 
 | 目标 | 推荐入口 | 关键行为 |
 | --- | --- | --- |
+| 审查完整或简洁命令面 | `chatword --tree` / `chatword --tree-brief` | 从真实 Click 注册表显示相同节点，简洁视图省略参数签名 |
 | 先判断文件能否处理 | `chatword inspect FILE` | 输出类型、大小、解析器与轻量元数据 |
 | 给 Agent 或索引器提供正文 | `chatword extract FILE` | 输出 UTF-8 纯文本到 stdout |
 | 将正文写入文件 | `chatword extract FILE -o OUTPUT` | 默认拒绝覆盖已有文件 |

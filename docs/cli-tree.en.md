@@ -1,41 +1,42 @@
 # CLI Tree
 
-The tree lists only implemented commands. Planned capabilities are not presented as callable interfaces. The block below is the current `chatword --tree` output.
+ChatWord uses the shared `chatstyle.add_tree_option()` runtime to render the real registered Click command surface:
+
+- `chatword --tree` includes parameter signatures for interface review.
+- `chatword --tree-brief` keeps the same nodes and descriptions without parameter signatures.
+
+Planned capabilities are not presented as callable interfaces.
+
+## Full command tree
 
 ```text
-chatword # Task-oriented Word and PDF workflows for ChatArch
-├── --help # Show this message and exit
-├── --version # Show the version and exit
-├── --tree # Print the registered command tree
-├── inspect [PATH] [--json] [-i] [-I] # Inspect a Word or PDF file before deeper processing
-└── extract [PATH] [--output OUTPUT] [--force] [-i] [-I] # Extract plain text from a supported document
+chatword
+├── --help  # Show this message and exit.
+├── --version  # Show the version and exit.
+├── --tree  # Print the registered CLI tree and exit.
+├── --tree-brief  # Print the registered CLI tree without parameter signatures and exit.
+├── extract [PATH] [--output OUTPUT] [--force] [--interactive]  # Extract plain text from a supported document.
+└── inspect [PATH] [--json] [--interactive]  # Inspect a Word or PDF file before deeper processing.
 ```
 
-## Top-level entries
+## Brief command tree
 
-| Entry | Status | Purpose |
-| --- | --- | --- |
-| `--help` | Implemented | Show commands and options |
-| `--version` | Implemented | Show the package version |
-| `--tree` | Implemented | Print the real command tree from the current Click registry |
+```text
+chatword
+├── --help  # Show this message and exit.
+├── --version  # Show the version and exit.
+├── --tree  # Print the registered CLI tree and exit.
+├── --tree-brief  # Print the registered CLI tree without parameter signatures and exit.
+├── extract  # Extract plain text from a supported document.
+└── inspect  # Inspect a Word or PDF file before deeper processing.
+```
 
-## Document commands
+## Command boundaries
 
-<div class="grid cards" markdown>
-
--   **`inspect`**
-
-    ---
-
-    Inspect `.docx`, `.pdf`, legacy `.doc`, or unknown extensions. Supports human-readable output and `--json`.
-
--   **`extract`**
-
-    ---
-
-    Extract text from `.docx` or `.pdf`. Supports stdout, `-o` file output, and explicit `--force`.
-
-</div>
+| Command | Required input | Output | Side effects | Boundary |
+|---|---|---|---|---|
+| `chatword inspect PATH` | Local document path | Text or `--json` metadata | Reads a local file | Does not read or print credentials; unknown types return metadata only |
+| `chatword extract PATH` | Local `.docx` or `.pdf` path | stdout or an `--output` file | Reads a document; writes locally when output is selected | Refuses overwrite by default; `--force` applies only to the output and never permits replacing the input |
 
 ## Input contract
 
@@ -45,4 +46,5 @@ chatword # Task-oriented Word and PDF workflows for ChatArch
 
 ## Update rule
 
-When commands change, update CLI help/tree tests, this runtime readback, the capability map, and the README command summary together.
+- Do not implement a package-local tree renderer; ChatStyle renders both views from the real Click registry.
+- When commands change, update CLI help/tree tests, this runtime readback, the capability map, and the README command summary together.
