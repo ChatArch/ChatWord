@@ -36,6 +36,31 @@
 
 </div>
 
+## Save a Word document as plain text
+
+Run this example in an empty directory to create a three-paragraph `notes.docx`. Skip the first block to use an existing file with that name.
+
+```bash
+python - <<'PYTHON'
+from docx import Document
+doc = Document()
+doc.add_heading("Release notes", 0)
+doc.add_paragraph("Add keyboard shortcuts.")
+doc.add_paragraph("Fix dark mode contrast.")
+doc.save("notes.docx")
+PYTHON
+```
+
+![ChatWord previews release notes, writes notes.txt and displays the saved text](assets/examples/extract-text.gif)
+
+```bash
+chatword extract notes.docx
+chatword extract notes.docx -o notes.txt
+cat notes.txt
+```
+
+The output of `cat notes.txt` should match the preview. Choose another output name if `notes.txt` already exists.
+
 ## Inspect the command surface
 
 ```bash

@@ -33,6 +33,21 @@ python -m pytest -q
 python -m build
 ```
 
+## 把 Word 文档保存为纯文本
+
+安装 `ChatWord[word]` 后，在当前目录准备一份 `notes.docx`。先在终端预览文字，再用 `-o` 写入文件。
+
+![ChatWord 提取示例发布说明，写入 notes.txt，再显示文件内容](docs/assets/examples/extract-text.gif)
+
+```bash
+python -m pip install "ChatWord[word]"
+chatword extract notes.docx
+chatword extract notes.docx -o notes.txt
+cat notes.txt
+```
+
+`cat notes.txt` 显示的内容应与第一次预览相同。如果 `notes.txt` 已存在，请换一个输出文件名。
+
 ## Word/PDF 依赖
 
 基础安装只包含 CLI 运行时；文档解析依赖按任务拆成 optional extras：
