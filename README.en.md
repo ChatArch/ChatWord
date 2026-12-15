@@ -33,6 +33,21 @@ python -m pytest -q
 python -m build
 ```
 
+## Save a Word document as plain text
+
+Install `ChatWord[word]` and place a file named `notes.docx` in the current directory. Preview its text in the terminal, then use `-o` to save it.
+
+![ChatWord previews release notes, writes notes.txt and displays the saved text](docs/assets/examples/extract-text.gif)
+
+```bash
+python -m pip install "ChatWord[word]"
+chatword extract notes.docx
+chatword extract notes.docx -o notes.txt
+cat notes.txt
+```
+
+The output of `cat notes.txt` should match the preview. Choose another output name if `notes.txt` already exists.
+
 ## Word/PDF Dependencies
 
 The base install keeps only the CLI runtime. Document parsers are optional extras:

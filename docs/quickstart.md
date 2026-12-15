@@ -36,6 +36,31 @@
 
 </div>
 
+## 把 Word 文档保存为纯文本
+
+下面用三段示例文字创建 `notes.docx`。请在空目录中运行，已有同名文档时可跳过创建步骤。
+
+```bash
+python - <<'PYTHON'
+from docx import Document
+doc = Document()
+doc.add_heading("Release notes", 0)
+doc.add_paragraph("Add keyboard shortcuts.")
+doc.add_paragraph("Fix dark mode contrast.")
+doc.save("notes.docx")
+PYTHON
+```
+
+![ChatWord 提取示例发布说明，写入 notes.txt，再显示文件内容](assets/examples/extract-text.gif)
+
+```bash
+chatword extract notes.docx
+chatword extract notes.docx -o notes.txt
+cat notes.txt
+```
+
+`cat notes.txt` 显示的内容应与第一次预览相同。如果 `notes.txt` 已存在，请换一个输出文件名。
+
 ## 查看命令面
 
 ```bash
